@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LenzBoss Studios — We freeze rare moments.</title>
+  <meta name="description" content="LenzBoss Studios portfolio and client gallery. View albums, meet the crew, leave feedback." />
+  <style>
+    /* Simple responsive design */
+    :root{--accent:#111827;--muted:#6b7280;--bg:#f8fafc}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;background:var(--bg);color:#0f172a}
+    header{background:linear-gradient(90deg,#000000b3,transparent),url('') center/cover no-repeat;padding:28px 18px}
+    .container{max-width:1100px;margin:0 auto;padding:18px}
+    nav{display:flex;gap:12px;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:8px;background:linear-gradient(135deg,#ff7a18,#af002d);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    .slogan{font-size:14px;color:var(--muted)}
+    .navlinks a{margin-left:12px;text-decoration:none;color:var(--accent);font-weight:600}
+    .hero{display:flex;flex-direction:column;gap:12px;padding:28px 0}
+    .hero h1{margin:0;font-size:28px}
+    .hero p{margin:0;color:var(--muted)}
+    .cta{display:flex;gap:12px;margin-top:8px}
+    button{cursor:pointer;padding:10px 14px;border-radius:8px;border:0;background:#111827;color:#fff;font-weight:600}
+    .ghost{background:transparent;color:var(--accent);border:1px solid rgba(15,23,42,.08)}
+    main{padding:18px 0}
+    /* Gallery grid */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .album{background:#fff;padding:12px;border-radius:10px;box-shadow:0 6px 18px rgba(12,15,20,.05);display:flex;flex-direction:column}
+    .album .thumb{height:180px;border-radius:8px;background:linear-gradient(180deg,#11182733,#00000011);display:flex;align-items:flex-end;padding:10px;color:#fff;font-weight:700}
+    .album h3{margin:8px 0 2px 0}
+    .album p{margin:0;color:var(--muted);font-size:14px}
+    footer{padding:18px 0;border-top:1px solid rgba(15,23,42,.03);margin-top:18px}
+    .socials{display:flex;gap:8px}
+    .socials a{display:inline-block;padding:8px;border-radius:8px;text-decoration:none;border:1px solid rgba(15,23,42,.06)}
+    /* Pages */
+    section.page{display:none}
+    section.page.active{display:block}
+    /* crew */
+    .crew-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .crew-card{background:#fff;padding:12px;border-radius:10px}
+    .crew-photo{height:140px;border-radius:8px;background:linear-gradient(135deg,#8b5cf6,#06b6d4);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    /* comments */
+    form{display:flex;flex-direction:column;gap:8px}
+    input,textarea{padding:10px;border-radius:8px;border:1px solid rgba(15,23,42,.06)}
+    .comments-list{margin-top:12px;display:flex;flex-direction:column;gap:10px}
+    .comment{background:#fff;padding:12px;border-radius:8px}
+    /* small screens */
+    @media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.crew-grid{grid-template-columns:1fr}}
+    @media(max-width:480px){.grid{grid-template-columns:1fr}.navlinks{display:none}.logo{width:46px;height:46px}.hero h1{font-size:22px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <div class="logo">LB</div>
+          <div>
+            <div style="font-weight:800">LenzBoss Studios</div>
+            <div class="slogan">We freeze rare moments.</div>
+          </div>
+        </div>
+        <div class="navlinks">
+          <a href="#home" data-link>Home</a>
+          <a href="#galleries" data-link>Galleries</a>
+          <a href="#crew" data-link>Crew</a>
+          <a href="#comments" data-link>Comments</a>
+        </div>
+      </nav>
+      <div class="hero">
+        <h1>We freeze rare moments — LenzBoss Studios</h1>
+        <p>Welcome. Browse albums, view your pictures grouped by shoot, and get in touch.</p>
+        <div class="cta">
+          <button data-nav="#galleries">View Galleries</button>
+          <button class="ghost" data-nav="#comments">Leave a Comment</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Home -->
+    <section id="home" class="page active">
+      <h2>Featured Albums</h2>
+      <div class="grid" id="featured">
+        <!-- Albums added by JS -->
+      </div>
+    </section>
+
+    <!-- Galleries page (acts like multipage with subpages) -->
+    <section id="galleries" class="page">
+      <h2>Galleries</h2>
+      <p>Click an album to open it on Pixieset in a new tab. You will be taken to the album's guest access page.</p>
+      <div class="grid" id="albums">
+        <!-- Albums by JS -->
+      </div>
+    </section>
+
+    <!-- Crew -->
+    <section id="crew" class="page">
+      <h2>The Crew</h2>
+      <p>Meet the LenzBoss team. Follow us on social media for more behind-the-scenes.</p>
+      <div class="crew-grid" id="crewGrid">
+        <div class="crew-card">
+          <div class="crew-photo">Oyewole<br/>Oyekola</div>
+          <h3>Oyewole "LenzBoss" Oyekola</h3>
+          <p>Lead photographer & founder. Instagram: <a href="https://instagram.com/lenzboss" target="_blank" rel="noopener">@LenzBoss</a></p>
+        </div>
+        <div class="crew-card">
+          <div class="crew-photo">Aunty<br/>Lola</div>
+          <h3>Aunty Lola</h3>
+          <p>Client relations & styling. Contact via WhatsApp link in footer.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comments -->
+    <section id="comments" class="page">
+      <h2>Leave a Comment</h2>
+      <p>Share feedback or request prints. Comments are stored locally on this device for now.</p>
+      <form id="commentForm">
+        <input type="text" id="name" placeholder="Your name" required />
+        <input type="email" id="email" placeholder="Your email" />
+        <textarea id="message" rows="4" placeholder="Your message" required></textarea>
+        <div style="display:flex;gap:8px">
+          <button type="submit">Send</button>
+          <button type="button" id="clearComments" class="ghost">Clear</button>
+        </div>
+      </form>
+      <div class="comments-list" id="commentsList"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div>
+        <strong>LenzBoss Studios</strong> — We freeze rare moments. © <span id="year"></span>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="socials">
+          <a href="https://instagram.com/lenzboss" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://facebook.com/lenzboss" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://wa.me/2348000000000" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Album data (links provided by you). We link to the Pixieset guest access pages as requested.
+    const albums = [
+      {
+        id: 'iyanufinal',
+        title: 'IYÁNU Final',
+        desc: 'Event: IYÁNU Final',
+        url: 'https://lenzbossstudios.pixieset.com/guestlogin/iyanufinal/?return=%2Fiyanufinal%2F'
+      },
+      {
+        id: 'fbcmowehymnfiesta',
+        title: 'FBC Mowe — Hymn Fiesta',
+        desc: 'Event: Hymn Fiesta',
+        url: 'https://lenzbossstudios.pixieset.com/guestlogin/fbcmowehymnfiesta/?return=%2Ffbcmowehymnfiesta%2F'
+      },
+      {
+        id: 'prettymama',
+        title: 'Pretty Mama (LB_Mama)',
+        desc: 'Portrait session',
+        url: 'https://lenzbossstudios.pixieset.com/guestlogin/prettymama/?return=%2Fprettymama%2F'
+      }
+    ];
+
+    // We'll render album cards on the home and galleries page. Since the Pixieset collections require guest access, thumbnails are stylized placeholders that link to the album pages.
+    function makeAlbumCard(album){
+      const div = document.createElement('div');
+      div.className = 'album';
+      div.innerHTML = `
+        <a href="${album.url}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+          <div class="thumb" aria-hidden="true">
+            <div style="padding:10px">Open album</div>
+          </div>
+          <h3>${album.title}</h3>
+          <p>${album.desc}</p>
+        </a>
+      `;
+      return div;
+    }
+
+    const featured = document.getElementById('featured');
+    const albumsGrid = document.getElementById('albums');
+    albums.forEach(a => {
+      featured.appendChild(makeAlbumCard(a));
+      albumsGrid.appendChild(makeAlbumCard(a));
+    });
+
+    // Simple client-side navigation using hash routes
+    function showPage(hash){
+      const pages = document.querySelectorAll('section.page');
+      pages.forEach(p => p.classList.remove('active'));
+      const id = (hash && hash.startsWith('#')) ? hash.slice(1) : 'home';
+      const el = document.getElementById(id) || document.getElementById(id.split('/')[0]) || document.getElementById('home');
+      el.classList.add('active');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    // initial
+    window.addEventListener('hashchange', ()=> showPage(location.hash));
+    document.querySelectorAll('[data-link],[data-nav]').forEach(el=>{
+      el.addEventListener('click', e=>{
+        const target = el.dataset.link || el.dataset.nav;
+        if(target){ location.hash = target; }
+        e.preventDefault();
+      });
+    });
+    showPage(location.hash || '#home');
+
+    // comments (localStorage)
+    const form = document.getElementById('commentForm');
+    const commentsList = document.getElementById('commentsList');
+    const storageKey = 'lenzboss_comments_v1';
+
+    function loadComments(){
+      const data = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      commentsList.innerHTML = '';
+      data.reverse().forEach(c=>{
+        const d = document.createElement('div'); d.className='comment';
+        d.innerHTML = `<strong>${escapeHtml(c.name)}</strong> <small style="color:var(--muted)">- ${new Date(c.time).toLocaleString()}</small><p>${escapeHtml(c.message)}</p>`;
+        commentsList.appendChild(d);
+      });
+    }
+    function escapeHtml(s){ return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+
+    form.addEventListener('submit', e=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !message) return alert('Please provide name and message.');
+      const data = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      data.push({name,email,message,time:Date.now()});
+      localStorage.setItem(storageKey, JSON.stringify(data));
+      form.reset();
+      loadComments();
+      alert('Thanks! Your comment was saved locally on this device.');
+    });
+    document.getElementById('clearComments').addEventListener('click', ()=>{
+      if(confirm('Clear saved comments on this device?')){ localStorage.removeItem(storageKey); loadComments(); }
+    });
+    loadComments();
+
+    // footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // small accessibility helper: focus outline for keyboard users
+    document.body.addEventListener('keydown', e=>{
+      if(e.key==='Tab') document.documentElement.style.scrollBehavior='auto';
+    });
+  </script>
+</body>
+</html>
